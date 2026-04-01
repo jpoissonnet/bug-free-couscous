@@ -31,7 +31,7 @@ fi
 
 info "Installing tools from generated Brewfile..."
 
-brew bundle --no-lock --file=/dev/stdin <<EOF
+brew bundle --file=/dev/stdin <<EOF
 # ── IDE / Editor ─────────────────────────────────────────────────────
 {{ if eq .ide "vscode" -}}
 cask "visual-studio-code"
