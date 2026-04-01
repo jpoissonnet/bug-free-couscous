@@ -1,5 +1,2 @@
-node_modules/
-cli/dist/
-cli/node_modules/
-*.tsbuildinfo
 .DS_Store
+.idea/

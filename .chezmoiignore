@@ -1,0 +1,16 @@
+# Files that should NOT be deployed to ~/
+README.md
+LICENSE
+docs/**
+.github/**
+.idea/**
+
+# Conditional: only deploy starship config if user chose starship
+{{ if ne .shell_prompt "starship" }}
+.config/starship.toml
+{{ end }}
+
+# Conditional: only deploy VS Code settings if user chose vscode
+{{ if ne .ide "vscode" }}
+Library/Application Support/Code/User/settings.json
+{{ end }}

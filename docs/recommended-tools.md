@@ -1,7 +1,7 @@
 # Recommended Developer Tools
 
-> This document is auto-generated from the `dx` CLI tool registry.
-> Run `dx generate docs` to regenerate it.
+> This document is maintained alongside our chezmoi dotfiles repo.
+> See the Quick Setup section below to get started.
 
 ## Overview
 
@@ -283,16 +283,35 @@ Simplified, community-driven man pages
 
 ## Quick Setup
 
+Set up your entire dev environment with a single command:
+
 ```bash
-# Install the dx CLI
-npm install -g @yourorg/dx
-
-# Interactive setup
-dx setup
-
-# Check your environment
-dx check
-
-# Diagnose issues
-dx doctor
+# One-liner: installs chezmoi + clones repo + prompts for your preferences + installs everything
+sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply <org>/dev-tools
 ```
+
+You'll be prompted to choose your preferred tool for each category (IDE, terminal, etc.).
+chezmoi will then install everything via Homebrew and configure your dotfiles.
+
+### After initial setup
+
+```bash
+# Pull latest changes and re-apply
+chezmoi update
+
+# Re-run init to change your tool choices
+chezmoi init --apply <org>/dev-tools
+
+# See what chezmoi would change
+chezmoi diff
+
+# Edit a managed file
+chezmoi edit ~/.zshrc
+```
+
+### What gets managed
+
+- `~/.zshrc` — shell config with your chosen Node manager, prompt, and aliases
+- `~/.gitconfig` — git defaults with your name/email
+- `~/.config/starship.toml` — prompt theme (if Starship chosen)
+- `~/Library/Application Support/Code/User/settings.json` — VS Code settings (if VS Code chosen)

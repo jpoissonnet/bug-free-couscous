@@ -1,0 +1,207 @@
+# ===========================================================================
+# Tool Registry — Single source of truth
+# Accessible in all chezmoi templates via .categories, .cli_utils, etc.
+# ===========================================================================
+
+categories:
+  # ── IDE / Editor ─────────────────────────────────────────────────────
+  - id: ide
+    label: "IDE / Editor"
+    description: "Primary code editor for day-to-day development"
+    tools:
+      - name: "Visual Studio Code"
+        value: "vscode"
+        brew_cask: "visual-studio-code"
+        url: "https://code.visualstudio.com"
+        recommended: true
+      - name: "WebStorm"
+        value: "webstorm"
+        brew_cask: "webstorm"
+        url: "https://www.jetbrains.com/webstorm"
+        recommended: false
+      - name: "Cursor"
+        value: "cursor"
+        brew_cask: "cursor"
+        url: "https://cursor.sh"
+        recommended: false
+      - name: "Zed"
+        value: "zed"
+        brew_cask: "zed"
+        url: "https://zed.dev"
+        recommended: false
+
+  # ── Terminal ─────────────────────────────────────────────────────────
+  - id: terminal
+    label: "Terminal"
+    description: "Terminal emulator for shell access"
+    tools:
+      - name: "Warp"
+        value: "warp"
+        brew_cask: "warp"
+        url: "https://www.warp.dev"
+        recommended: true
+      - name: "iTerm2"
+        value: "iterm2"
+        brew_cask: "iterm2"
+        url: "https://iterm2.com"
+        recommended: false
+      - name: "Alacritty"
+        value: "alacritty"
+        brew_cask: "alacritty"
+        url: "https://alacritty.org"
+        recommended: false
+      - name: "Kitty"
+        value: "kitty"
+        brew_cask: "kitty"
+        url: "https://sw.kovidgoyal.net/kitty"
+        recommended: false
+
+  # ── Shell & Prompt ───────────────────────────────────────────────────
+  - id: shell_prompt
+    label: "Shell & Prompt"
+    description: "Shell prompt customization"
+    tools:
+      - name: "Starship"
+        value: "starship"
+        brew_formula: "starship"
+        url: "https://starship.rs"
+        recommended: true
+      - name: "Powerlevel10k"
+        value: "powerlevel10k"
+        url: "https://github.com/romkatv/powerlevel10k"
+        recommended: false
+
+  # ── Node Version Manager ─────────────────────────────────────────────
+  - id: node_manager
+    label: "Node Version Manager"
+    description: "Manage multiple Node.js versions"
+    tools:
+      - name: "fnm"
+        value: "fnm"
+        brew_formula: "fnm"
+        url: "https://fnm.vercel.app"
+        recommended: true
+      - name: "nvm"
+        value: "nvm"
+        brew_formula: "nvm"
+        url: "https://github.com/nvm-sh/nvm"
+        recommended: false
+      - name: "Volta"
+        value: "volta"
+        brew_formula: "volta"
+        url: "https://volta.sh"
+        recommended: false
+
+  # ── Package Manager ──────────────────────────────────────────────────
+  - id: package_manager
+    label: "Package Manager"
+    description: "JavaScript / Node.js package manager"
+    tools:
+      - name: "pnpm"
+        value: "pnpm"
+        brew_formula: "pnpm"
+        url: "https://pnpm.io"
+        recommended: true
+      - name: "npm"
+        value: "npm"
+        url: "https://www.npmjs.com"
+        recommended: false
+      - name: "Yarn"
+        value: "yarn"
+        brew_formula: "yarn"
+        url: "https://yarnpkg.com"
+        recommended: false
+      - name: "Bun"
+        value: "bun"
+        brew_formula: "bun"
+        url: "https://bun.sh"
+        recommended: false
+
+  # ── Containers ───────────────────────────────────────────────────────
+  - id: container
+    label: "Containers"
+    description: "Container runtime for local development"
+    tools:
+      - name: "OrbStack"
+        value: "orbstack"
+        brew_cask: "orbstack"
+        url: "https://orbstack.dev"
+        recommended: true
+      - name: "Docker Desktop"
+        value: "docker"
+        brew_cask: "docker"
+        url: "https://www.docker.com/products/docker-desktop"
+        recommended: false
+      - name: "Podman"
+        value: "podman"
+        brew_formula: "podman"
+        url: "https://podman.io"
+        recommended: false
+
+  # ── AI Coding ────────────────────────────────────────────────────────
+  - id: ai_coding
+    label: "AI Coding"
+    description: "AI-powered coding assistants"
+    tools:
+      - name: "GitHub Copilot"
+        value: "copilot"
+        vscode_extension: "GitHub.copilot"
+        url: "https://github.com/features/copilot"
+        recommended: true
+      - name: "Cursor"
+        value: "cursor"
+        brew_cask: "cursor"
+        url: "https://cursor.sh"
+        recommended: false
+      - name: "OpenCode"
+        value: "opencode"
+        npm_package: "opencode-ai"
+        url: "https://opencode.ai"
+        recommended: false
+
+  # ── Linting / Formatting ─────────────────────────────────────────────
+  - id: linter
+    label: "Linting / Formatting"
+    description: "Code quality and formatting tools"
+    tools:
+      - name: "Biome"
+        value: "biome"
+        brew_formula: "biome"
+        url: "https://biomejs.dev"
+        recommended: true
+      - name: "ESLint + Prettier"
+        value: "eslint-prettier"
+        url: "https://eslint.org"
+        recommended: false
+
+# ── CLI Utilities (always installed, not a choice) ───────────────────
+cli_utils:
+  - name: "fzf"
+    brew_formula: "fzf"
+    url: "https://github.com/junegunn/fzf"
+  - name: "ripgrep"
+    brew_formula: "ripgrep"
+    url: "https://github.com/BurntSushi/ripgrep"
+  - name: "bat"
+    brew_formula: "bat"
+    url: "https://github.com/sharkdp/bat"
+  - name: "eza"
+    brew_formula: "eza"
+    url: "https://eza.rocks"
+  - name: "jq"
+    brew_formula: "jq"
+    url: "https://jqlang.github.io/jq"
+  - name: "tldr"
+    brew_formula: "tlrc"
+    url: "https://tldr.sh"
+
+# ── VS Code extensions (installed if IDE is vscode) ──────────────────
+vscode_extensions:
+  - "GitHub.copilot"
+  - "GitHub.copilot-chat"
+  - "dbaeumer.vscode-eslint"
+  - "esbenp.prettier-vscode"
+  - "biomejs.biome"
+  - "eamodio.gitlens"
+  - "PKief.material-icon-theme"
+  - "formulahendry.auto-rename-tag"

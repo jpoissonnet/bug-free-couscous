@@ -1,0 +1,31 @@
+#!/bin/bash
+# ===========================================================================
+# Install VS Code extensions (runs when extension list changes)
+# ===========================================================================
+{{ if ne .ide "vscode" -}}
+# User did not choose VS Code — skip
+exit 0
+{{ else -}}
+set -euo pipefail
+
+GREEN="\033[32m"
+CYAN="\033[36m"
+RESET="\033[0m"
+
+info()  { echo -e "  ${CYAN}→${RESET} $1"; }
+ok()    { echo -e "  ${GREEN}✔${RESET} $1"; }
+
+if ! command -v code &>/dev/null; then
+  echo "  VS Code CLI (code) not found — skipping extension install"
+  echo "  Open VS Code and run: Shell Command: Install 'code' command in PATH"
+  exit 0
+fi
+
+info "Installing VS Code extensions..."
+
+{{ range .vscode_extensions -}}
+code --install-extension "{{ . }}" --force 2>/dev/null || true
+{{ end -}}
+
+ok "VS Code extensions installed"
+{{ end -}}

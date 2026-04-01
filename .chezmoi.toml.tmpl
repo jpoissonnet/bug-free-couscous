@@ -1,0 +1,14 @@
+{{- /* chezmoi config — prompts user for preferences on `chezmoi init` */ -}}
+{{- /* Answers are persisted in ~/.config/chezmoi/chezmoi.toml        */ -}}
+
+[data]
+    name = {{ promptStringOnce . "name" "Your full name (for git)" | quote }}
+    email = {{ promptStringOnce . "email" "Your git email address" | quote }}
+
+    ide = {{ promptChoiceOnce . "ide" "Choose your IDE/editor" (list "vscode" "webstorm" "cursor" "zed") | quote }}
+    terminal = {{ promptChoiceOnce . "terminal" "Choose your terminal" (list "warp" "iterm2" "alacritty" "kitty") | quote }}
+    shell_prompt = {{ promptChoiceOnce . "shell_prompt" "Choose your shell prompt" (list "starship" "powerlevel10k") | quote }}
+    node_manager = {{ promptChoiceOnce . "node_manager" "Choose Node version manager" (list "fnm" "nvm" "volta") | quote }}
+    package_manager = {{ promptChoiceOnce . "package_manager" "Choose package manager" (list "pnpm" "npm" "yarn" "bun") | quote }}
+    container = {{ promptChoiceOnce . "container" "Choose container runtime" (list "orbstack" "docker" "podman") | quote }}
+    linter = {{ promptChoiceOnce . "linter" "Choose linter/formatter" (list "biome" "eslint-prettier") | quote }}

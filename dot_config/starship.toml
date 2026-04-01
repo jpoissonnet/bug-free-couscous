@@ -1,0 +1,42 @@
+# ===========================================================================
+# Starship prompt configuration — managed by chezmoi
+# https://starship.rs/config/
+# ===========================================================================
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$nodejs\
+$python\
+$docker_context\
+$line_break\
+$character"""
+
+[directory]
+truncation_length = 3
+truncation_symbol = ".../"
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+symbol = " "
+
+[git_status]
+format = '([\[$all_status$ahead_behind\]]($style) )'
+
+[nodejs]
+format = "[$symbol($version)]($style) "
+symbol = " "
+detect_files = ["package.json", ".node-version"]
+
+[python]
+format = "[$symbol($version)]($style) "
+symbol = " "
+
+[docker_context]
+format = "[$symbol$context]($style) "
+symbol = " "
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
