@@ -31,7 +31,13 @@ fi
 
 info "Installing tools from generated Brewfile..."
 
-brew bundle --file=/dev/stdin <<EOF
+brew bundle --file=/dev/stdin <<EOF || {
+  echo ""
+  echo -e "  ${CYAN}⚠${RESET}  Some Homebrew packages failed to install (non-fatal)"
+  echo -e "  ${CYAN}⚠${RESET}  This can happen if a tool is already provided by another app (e.g. OrbStack provides Docker)"
+  echo -e "  ${CYAN}⚠${RESET}  Re-run ${BOLD}chezmoi apply${RESET} or ${BOLD}brew bundle${RESET} to retry failed items"
+  echo ""
+}
 # ── IDE / Editor ─────────────────────────────────────────────────────
 {{ if eq .ide "vscode" -}}
 cask "visual-studio-code"
@@ -97,7 +103,7 @@ brew "{{ .brew_formula }}"
 {{ end -}}
 EOF
 
-ok "All Homebrew tools installed"
+ok "Homebrew tools installed"
 
 # ── Install Node.js LTS ─────────────────────────────────────────────────────
 {{ if eq .node_manager "fnm" -}}
