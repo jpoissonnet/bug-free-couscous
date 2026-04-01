@@ -31,13 +31,8 @@ fi
 
 info "Installing tools from generated Brewfile..."
 
-brew bundle --file=/dev/stdin <<EOF || {
-  echo ""
-  echo -e "  ${CYAN}⚠${RESET}  Some Homebrew packages failed to install (non-fatal)"
-  echo -e "  ${CYAN}⚠${RESET}  This can happen if a tool is already provided by another app (e.g. OrbStack provides Docker)"
-  echo -e "  ${CYAN}⚠${RESET}  Re-run ${BOLD}chezmoi apply${RESET} or ${BOLD}brew bundle${RESET} to retry failed items"
-  echo ""
-}
+BREWFILE=$(mktemp)
+cat > "$BREWFILE" <<'BREWEOF'
 # ── IDE / Editor ─────────────────────────────────────────────────────
 {{ if eq .ide "vscode" -}}
 cask "visual-studio-code"
@@ -101,7 +96,16 @@ brew "biome"
 {{ range .cli_utils -}}
 brew "{{ .brew_formula }}"
 {{ end -}}
-EOF
+BREWEOF
+
+brew bundle --file="$BREWFILE" || {
+  echo ""
+  echo -e "  ${CYAN}⚠${RESET}  Some Homebrew packages failed to install (non-fatal)"
+  echo -e "  ${CYAN}⚠${RESET}  This can happen if a tool is already provided by another app (e.g. OrbStack provides Docker)"
+  echo -e "  ${CYAN}⚠${RESET}  Re-run ${BOLD}chezmoi apply${RESET} or ${BOLD}brew bundle${RESET} to retry failed items"
+  echo ""
+}
+rm -f "$BREWFILE"
 
 ok "Homebrew tools installed"
 
@@ -129,6 +133,7 @@ if command -v volta &>/dev/null; then
   fi
 fi
 {{ else if eq .node_manager "nvm" -}}
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
 if [[ -s "$(brew --prefix nvm)/nvm.sh" ]]; then
   source "$(brew --prefix nvm)/nvm.sh"
   if ! nvm list --no-colors 2>/dev/null | grep -q "lts"; then
